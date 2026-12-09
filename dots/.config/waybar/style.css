@@ -12,153 +12,180 @@ window#waybar {
     color: #ffffff;
 }
 
-/* ── Shared pill bases ────────────────────────────────────────────────────── */
-
-#window, #mpris, #pulseaudio, #tray,
-#idle_inhibitor, #custom-notification,
-#custom-power, #custom-weather {
-    background-color: #24283b;
-    margin: 5px 2px;
-    padding: 0 12px;
-    border-radius: 10px;
-}
-
-#custom-launcher, #custom-btop, #custom-updates, #workspaces {
-    background-color: #24283b;
-    margin: 5px 0;
-    padding: 0 12px;
-}
-
-
 /* ── Left modules ─────────────────────────────────────────────────────────── */
+/* [ arch | 1 2 3 ]  [ 󰚰 n ] */
+
+#custom-launcher, #workspaces, #custom-updates {
+    background-color: #24283b;
+    color: #ffffff;
+    margin: 5px 0;
+}
 
 #custom-launcher {
-    color: #ffffff;
+    font-size: 16px;
     margin-left: 8px;
-    padding: 0 12px;
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
+    padding: 0 12px 0 14px;
+    border-radius: 12px 0 0 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
-#custom-launcher:hover { background-color: #24283b; color: #191c18; }
+#custom-launcher:hover { color: #191c18; }
 
-#custom-btop {
-    color: #ffffff;
-    margin-left: 8px;
-    padding: 0 10px;
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
+#workspaces {
+    padding: 0 5px;
+    border-radius: 0 12px 12px 0;
 }
-#custom-btop:hover { background-color: #24283b; color: #191c18; }
+#workspaces button {
+    color: rgba(255, 255, 255, 0.75);       /* has windows */
+    background: transparent;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 3px 1px;
+    padding: 0 9px;                         /* same for every state: fixed width */
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+#workspaces button.empty  { color: rgba(255, 255, 255, 0.3); }
+#workspaces button:hover  { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+#workspaces button.active {
+    color: #191c18;
+    background: rgba(255, 255, 255, 0.9);
+}
+#workspaces button.urgent { color: #ffffff; background: rgba(247, 118, 142, 0.7); }
 
 #custom-updates {
-    color: #ffffff;
-    margin: 5px 0;
-    padding: 0 10px;
-    border-radius: 0;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
-}
-#custom-updates:hover { background-color: #24283b; color: #191c18; }
-
-#custom-system {
-    background-color: #24283b;
-    color: #ffffff;
-    margin: 5px 0;
+    margin-left: 6px;
     padding: 0 12px;
-    border-radius: 0 10px 10px 0;
+    border-radius: 12px;
 }
-#custom-system:hover { background-color: #24283b; color: #191c18; }
+#custom-updates:hover { color: #191c18; }
 
-#workspaces { border-radius: 0 10px 10px 0; }
-#workspaces button        { color: #c0caf5; padding: 0 4px; }
-#workspaces button.active { color: #ffffff; }
-
-#window { color: #ffffff; }
-
-#mpris { color: #ffffff; }
-#mpris:hover { background-color: #24283b; color: #191c18; }
 
 
 /* ── Center modules ───────────────────────────────────────────────────────── */
 
-#custom-weather { color: #ffffff; }
-#custom-weather:hover { background-color: #24283b; color: #191c18; }
-
 #clock {
     background-color: #24283b;
     color: #ffffff;
-    margin: 5px 0;
-    padding: 0 12px;
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 3px 0;
+    padding: 0 18px;
+    border-radius: 12px;
 }
 
+/* Date slides out to the right of the clock on hover (drawer group) */
 #custom-date {
     background-color: #24283b;
-    color: #ffffff;
-    margin: 5px 0;
+    color: #c0caf5;
+    margin: 5px 0 5px 4px;
     padding: 0 12px;
-    border-radius: 0 10px 10px 0;
+    border-radius: 10px;
 }
 
 
 /* ── Right modules ────────────────────────────────────────────────────────── */
+/* [ privacy ]  [ tray ]  [ idle ]  [ vol ]  [ brightness ]  [ battery ]  [ notif ]  [ power ] */
 
-#pulseaudio { color: #ffffff; }
-#pulseaudio:hover { background-color: #24283b; color: #191c18; }
-
-#custom-keyboard-light {
+#tray, #idle_inhibitor, #group-volume, #group-brightness, #battery,
+#custom-notification, #custom-power {
     background-color: #24283b;
     color: #ffffff;
-    margin: 5px 0 5px 2px;
-    padding: 0 10px;
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
-}
-#custom-keyboard-light:hover { background-color: #24283b; color: #191c18; }
-
-#backlight {
-    background-color: #24283b;
-    color: #ffffff;
-    margin: 5px 2px 5px 0;
+    margin: 5px 6px 5px 0;
     padding: 0 12px;
-    border-radius: 0 10px 10px 0;
+    border-radius: 12px;
 }
-#backlight:hover { background-color: #24283b; color: #191c18; }
 
-#tray { color: #ffffff; }
-
-#idle_inhibitor { color: #ffffff; }
-#idle_inhibitor:hover { background-color: #24283b; color: #191c18; }
-
-#custom-notification { color: #ffffff; }
-#custom-notification:hover { background-color: #24283b; color: #191c18; }
-
-#custom-powerprofile {
-    background-color: #24283b;
+/* Only visible while the mic or screen is being captured */
+#privacy { padding: 0; margin: 0; }
+#privacy-item {
+    background-color: rgba(247, 118, 142, 0.85);
     color: #ffffff;
-    margin: 5px 0 5px 2px;
+    margin: 5px 6px 5px 0;
     padding: 0 10px;
-    border-radius: 10px 0 0 10px;
-    border-right: 1px solid rgba(192, 202, 245, 0.1);
+    border-radius: 12px;
 }
-#custom-powerprofile:hover { background-color: #24283b; color: #191c18; }
 
-#battery {
-    background-color: #24283b;
-    color: #ffffff;
-    margin: 5px 2px 5px 0;
-    padding: 0 12px;
-    border-radius: 0 10px 10px 0;
-}
-#battery:hover                         { background-color: #24283b; color: #191c18; }
-#battery.critical:not(.charging)       { color: #f7768e; }
-#battery.critical:not(.charging):hover { background-color: #24283b; color: #191c18; }
+#tray > .needs-attention { background-color: rgba(247, 118, 142, 0.4); }
 
-#custom-power {
-    color: #ffffff;
-    margin-right: 8px;
+#idle_inhibitor {
+    color: rgba(255, 255, 255, 0.5);
 }
-#custom-power:hover { background-color: #24283b; color: #191c18; }
+#idle_inhibitor.activated { color: #ffffff; }
+#idle_inhibitor:hover     { color: #191c18; }
+
+/* Volume / brightness: the group is the pill; hovering slides a slider out */
+#group-volume, #group-brightness { padding: 0; }
+#pulseaudio, #backlight { padding: 0 12px; border-radius: 12px; }
+#pulseaudio.muted { color: rgba(255, 255, 255, 0.5); }
+
+#pulseaudio-slider, #backlight-slider {
+    margin: 0 12px 0 0;
+    padding: 0;
+    min-height: 0;
+}
+#pulseaudio-slider contents, #backlight-slider contents { margin: 0; padding: 0; }
+#pulseaudio-slider trough, #backlight-slider trough {
+    min-width: 80px;
+    min-height: 4px;
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+}
+#pulseaudio-slider highlight, #backlight-slider highlight {
+    min-height: 4px;
+    border-radius: 4px;
+    background: #ffffff;
+}
+#pulseaudio-slider slider, #backlight-slider slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: -3px 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: none;
+    border: none;
+}
+
+/* Battery: text colour by state (white, green when charging, amber <=30%,
+   red <=15%); the fill below picks it up */
+#battery.charging, #battery.plugged { color: #9ece6a; }
+#battery.fill20:not(.charging), #battery.fill25:not(.charging),
+#battery.fill30:not(.charging)      { color: #e0af68; }
+#battery.fill5:not(.charging), #battery.fill10:not(.charging),
+#battery.fill15:not(.charging)      { color: #f7768e; }
+
+/* Battery / volume / brightness: the pill background fills left-to-right
+   with the level, tinted by the text colour. fillN classes come from each
+   module's "states" in config.jsonc. */
+#battery.fill5, #pulseaudio.fill5, #backlight.fill5 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 5%, transparent 5%); }
+#battery.fill10, #pulseaudio.fill10, #backlight.fill10 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 10%, transparent 10%); }
+#battery.fill15, #pulseaudio.fill15, #backlight.fill15 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 15%, transparent 15%); }
+#battery.fill20, #pulseaudio.fill20, #backlight.fill20 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 20%, transparent 20%); }
+#battery.fill25, #pulseaudio.fill25, #backlight.fill25 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 25%, transparent 25%); }
+#battery.fill30, #pulseaudio.fill30, #backlight.fill30 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 30%, transparent 30%); }
+#battery.fill35, #pulseaudio.fill35, #backlight.fill35 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 35%, transparent 35%); }
+#battery.fill40, #pulseaudio.fill40, #backlight.fill40 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 40%, transparent 40%); }
+#battery.fill45, #pulseaudio.fill45, #backlight.fill45 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 45%, transparent 45%); }
+#battery.fill50, #pulseaudio.fill50, #backlight.fill50 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 50%, transparent 50%); }
+#battery.fill55, #pulseaudio.fill55, #backlight.fill55 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 55%, transparent 55%); }
+#battery.fill60, #pulseaudio.fill60, #backlight.fill60 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 60%, transparent 60%); }
+#battery.fill65, #pulseaudio.fill65, #backlight.fill65 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 65%, transparent 65%); }
+#battery.fill70, #pulseaudio.fill70, #backlight.fill70 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 70%, transparent 70%); }
+#battery.fill75, #pulseaudio.fill75, #backlight.fill75 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 75%, transparent 75%); }
+#battery.fill80, #pulseaudio.fill80, #backlight.fill80 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 80%, transparent 80%); }
+#battery.fill85, #pulseaudio.fill85, #backlight.fill85 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 85%, transparent 85%); }
+#battery.fill90, #pulseaudio.fill90, #backlight.fill90 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 90%, transparent 90%); }
+#battery.fill95, #pulseaudio.fill95, #backlight.fill95 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 95%, transparent 95%); }
+#battery.fill100, #pulseaudio.fill100, #backlight.fill100 { background-image: linear-gradient(to right, alpha(currentColor, 0.3) 100%, transparent 100%); }
+
+#custom-notification:hover { color: #191c18; }
+
+#custom-power       { margin-right: 8px; }
+#custom-power:hover { color: #f7768e; }
 
 
 /* ── Tooltips ─────────────────────────────────────────────────────────────── */

@@ -6,24 +6,17 @@
     "modules-left": [
         "custom/launcher",
         "hyprland/workspaces",
-        "custom/btop",
-        "custom/updates",
-        "custom/system",
-        "hyprland/window",
-        "mpris"
+        "custom/updates"
     ],
     "modules-center": [
-        "custom/weather",
-        "clock",
-        "custom/date"
+        "group/group-clock"
     ],
     "modules-right": [
-        "idle_inhibitor",
+        "privacy",
         "tray",
-        "custom/keyboard-light",
-        "backlight",
-        "pulseaudio",
-        "custom/powerprofile",
+        "idle_inhibitor",
+        "group/group-volume",
+        "group/group-brightness",
         "battery",
         "custom/notification",
         "custom/power"
@@ -33,13 +26,6 @@
         "format": " ",
         "on-click": "~/.config/rofi/spotlight.sh",
         "tooltip": false
-    },
-
-    "custom/btop": {
-        "format": "󰄪",
-        "on-click": "kitty --class btop -e btop",
-        "tooltip": true,
-        "tooltip-format": "Btop"
     },
 
     "custom/updates": {
@@ -56,46 +42,32 @@
     "hyprland/workspaces": {
         "format": "{name}",
         "on-click": "activate",
-        "all-outputs": true
+        "all-outputs": true,
+        "persistent-workspaces": { "*": 5 }
     },
 
-    "hyprland/window": {
-        "format": "󱂬  {}",
-        "separate-outputs": true,
-        "rewrite": {
-            "(.*) — Mozilla Firefox": "󰈹  Firefox",
-            "(.*) - Visual Studio Code": "󰨞  VS Code",
-            "(.*) - Discord": "󰙯  Discord",
-            "^$": "󰇄  Desktop"
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 6,
+        "transition-duration": 250,
+        "modules": [
+            { "type": "screenshare", "tooltip": true },
+            { "type": "audio-in", "tooltip": true }
+        ]
+    },
+
+    "group/group-clock": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true,
+            "children-class": "clock-child"
         },
-        "max-length": 20,
-        "tooltip": true,
-        "tooltip-format": "Current Window"
-    },
-
-    "custom/weather": {
-        "format": "{}",
-        "tooltip": true,
-        "tooltip-format": "WTTR Weather",
-        "interval": 1800,
-        "exec": "curl -s 'wttr.in/?format=1'",
-        "on-click": "xdg-open https://wttr.in"
-    },
-
-    "mpris": {
-        "format": "{player_icon} {title}",
-        "player-icons": {
-            "default": "▶",
-            "spotify": "",
-            "firefox": ""
-        },
-        "max-length": 15,
-        "on-click": "~/.config/waybar/music-popup.py",
-        "on-click-middle": "playerctl play-pause"
+        "modules": ["clock", "custom/date"]
     },
 
     "clock": {
-        "format": "  {:%H:%M}",
+        "format": "{:%H:%M}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
 
@@ -103,11 +75,12 @@
         "exec": "date +'%A %-d %B'",
         "interval": 60,
         "format": "  {}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "tooltip": true
+        "tooltip": false
     },
 
     "pulseaudio": {
+        // fillN = at least N%: the pill background fills to match (see style.css)
+        "states": { "fill0": 0, "fill5": 5, "fill10": 10, "fill15": 15, "fill20": 20, "fill25": 25, "fill30": 30, "fill35": 35, "fill40": 40, "fill45": 45, "fill50": 50, "fill55": 55, "fill60": 60, "fill65": 65, "fill70": 70, "fill75": 75, "fill80": 80, "fill85": 85, "fill90": 90, "fill95": 95, "fill100": 100 },
         "format": "  {volume}%",
         "format-muted": " ",
         "on-click": "pavucontrol",
@@ -115,37 +88,50 @@
         "tooltip-format": "Pavu Control (Volume)"
     },
 
-    "custom/keyboard-light": {
-    "format": "󰌌 ",
-    "exec": "brightnessctl -d *kbd_backlight* get | grep -q '^0$' && echo 'Off' || echo 'On'",
-    "interval": 1,
-    "on-click": "brightnessctl -d *kbd_backlight* get | grep -q '^0$' && brightnessctl -d *kbd_backlight* set 100% || brightnessctl -d *kbd_backlight* set 0",
-    "on-scroll-up": "brightnessctl -d *kbd_backlight* set 10%+",
-    "on-scroll-down": "brightnessctl -d *kbd_backlight* set 10%-",
-    "tooltip": true,
-    "tooltip-format": "Keyboard Light - {}"
+    "group/group-volume": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true
+        },
+        "modules": ["pulseaudio", "pulseaudio/slider"]
+    },
+
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+
+    "group/group-brightness": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": true
+        },
+        "modules": ["backlight", "backlight/slider"]
+    },
+
+    "backlight/slider": {
+        "min": 1,
+        "max": 100,
+        "orientation": "horizontal"
     },
 
     "backlight": {
+        // fillN = at least N%: the pill background fills to match (see style.css)
+        "states": { "fill0": 0, "fill5": 5, "fill10": 10, "fill15": 15, "fill20": 20, "fill25": 25, "fill30": 30, "fill35": 35, "fill40": 40, "fill45": 45, "fill50": 50, "fill55": 55, "fill60": 60, "fill65": 65, "fill70": 70, "fill75": 75, "fill80": 80, "fill85": 85, "fill90": 90, "fill95": 95, "fill100": 100 },
         "format": "{icon} {percent}%",
-        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"],
         "on-scroll-up": "brightnessctl set 1%+",
         "on-scroll-down": "brightnessctl set 1%-",
         "tooltip-format": "Brightness: {percent}%",
         "tooltip": true
     },
 
-    "custom/powerprofile": {
-        "format": "󰈐 {}",
-        "exec": "case $(cat /sys/firmware/acpi/platform_profile) in low-power) echo 'Max battery' ;; balanced) echo 'Balanced' ;; performance) echo 'Performance' ;; *) echo 'Unknown' ;; esac",
-        "interval": 10,
-        "on-click": "notify-send 'Power profile' \"$(cat /sys/firmware/acpi/platform_profile) - managed by TLP\"",
-        "tooltip-format": "Power profile (TLP): {}",
-        "tooltip": true
-    },
-
     "battery": {
-        "states": { "warning": 30, "critical": 15 },
+        // One state per 5%: the pill background fills to match (see style.css)
+        "states": { "fill5": 5, "fill10": 10, "fill15": 15, "fill20": 20, "fill25": 25, "fill30": 30, "fill35": 35, "fill40": 40, "fill45": 45, "fill50": 50, "fill55": 55, "fill60": 60, "fill65": 65, "fill70": 70, "fill75": 75, "fill80": 80, "fill85": 85, "fill90": 90, "fill95": 95, "fill100": 100 },
         "format": "{icon} {capacity}%",
         "format-charging": "󱐋 {capacity}%",
         "format-plugged": " {capacity}%",
@@ -162,8 +148,8 @@
     "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
-        "activated": "󰒳 ",
-        "deactivated": "󰒲 "
+        "activated": "󰒳",
+        "deactivated": "󰒲"
     }
     },
 
@@ -173,9 +159,9 @@
         "format": "{icon}",
         "format-icons": {
             "notification": "<sup></sup>",
-            "none": " ",
+            "none": "",
             "dnd-notification": "<sup></sup>",
-            "dnd-none": " "
+            "dnd-none": ""
         },
         "return-type": "json",
         "exec-if": "which swaync-client",
@@ -185,18 +171,9 @@
     },
 
     "custom/power": {
-        "format": " ",
+        "format": "",
         "on-click": "pidof wlogout || wlogout -b 3",
         "tooltip-format": "Power Menu",
-        "tooltip": true
-    },
-
-    "custom/system": {
-        "format": "󰒓",
-        "escape": true,
-        "return-type": "json",
-        "exec": "cpu=$(top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | cut -d'%' -f1); mem=$(free -m | awk '/Mem:/ {printf \"%.0f\", $3/$2*100}'); temp=$(cat /sys/class/hwmon/hwmon6/temp1_input | awk '{printf \"%.0f\", $1/1000}'); echo \"{\\\"text\\\":\\\"${cpu}% ${mem}% ${temp}C\\\",\\\"tooltip\\\":\\\"CPU: ${cpu}%\\nRAM: ${mem}%\\nTemp: ${temp}C\\\"}\"",
-        "interval": 5,
         "tooltip": true
     }
 }

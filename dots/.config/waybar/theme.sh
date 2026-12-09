@@ -41,13 +41,11 @@ hex_rgba() {  # #rrggbb alpha -> rgba(r, g, b, alpha)
 
 # --- waybar ---
 write "$COLORS_CSS" << EOF
-#window, #mpris, #pulseaudio, #tray,
+#group-volume, #tray,
 #idle_inhibitor, #custom-notification,
-#custom-power, #custom-weather,
-#custom-launcher, #custom-btop, #custom-updates, #workspaces,
-#custom-system, #clock, #custom-date,
-#custom-keyboard-light, #backlight,
-#custom-powerprofile, #battery {
+#custom-power,
+#custom-launcher, #custom-updates, #workspaces,
+#clock, #custom-date, #group-brightness, #battery {
     background-color: $(hex_rgba "$color1" 0.85);
 }
 EOF
