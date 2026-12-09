@@ -21,7 +21,7 @@ WAL="$HOME/.cache/wal"
 mkdir -p "$WAL"
 
 # Get wallpaper path
-WALLPAPER=$(grep '^wallpaper' ~/.config/waypaper/config.ini | cut -d'=' -f2 | xargs | sed "s|~|$HOME|")
+WALLPAPER=$(grep '^wallpaper' "${XDG_STATE_HOME:-$HOME/.local/state}/waypaper/state.ini" 2>/dev/null | cut -d'=' -f2 | xargs | sed "s|~|$HOME|")
 
 # Generate palette (also recolours open terminals via escape sequences)
 if [ -n "$WALLPAPER" ] && wal -i "$WALLPAPER" -n -q --backend haishoku; then

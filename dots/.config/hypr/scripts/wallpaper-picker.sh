@@ -18,7 +18,7 @@ for w in "${walls[@]}"; do
     [ "$t" -nt "$w" ] || magick "$w[0]" -thumbnail 400x225^ -gravity center -extent 400x225 "$t"
 done
 
-current=$(grep '^wallpaper' ~/.config/waypaper/config.ini | cut -d'=' -f2 | xargs | sed "s|~|$HOME|")
+current=$(grep '^wallpaper' "${XDG_STATE_HOME:-$HOME/.local/state}/waypaper/state.ini" 2>/dev/null | cut -d'=' -f2 | xargs | sed "s|~|$HOME|")
 
 choice=$(for w in "${walls[@]}"; do
     printf '%s\0icon\x1f%s\n' "$(basename "$w")" "$THUMBS/$(basename "${w%.*}").jpg"

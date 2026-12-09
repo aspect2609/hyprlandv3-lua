@@ -3,12 +3,12 @@
 #   wallpaper.sh <image>    set a new wallpaper (then runs waybar/theme.sh)
 #   wallpaper.sh --restore  show the remembered one (at login; autostart
 #                           runs theme.sh itself before waybar)
-# The current wallpaper is kept in waypaper's config.ini, which theme.sh and
-# the picker read.
+# The current wallpaper is kept in waypaper's state file (use_xdg_state in
+# config.ini), outside the repo; theme.sh and the picker read it too.
 
-CONF="$HOME/.config/waypaper/config.ini"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/waypaper/state.ini"
 
-current() { grep '^wallpaper' "$CONF" | cut -d'=' -f2 | xargs | sed "s|~|$HOME|"; }
+current() { grep '^wallpaper' "$STATE" 2>/dev/null | cut -d'=' -f2 | xargs | sed "s|~|$HOME|"; }
 
 if [ "$1" = --restore ]; then
     img=$(current)
@@ -26,5 +26,10 @@ fi
 awww img "$img" --transition-type any --transition-fps 60 --transition-duration 1
 
 [ "$1" = --restore ] && exit
-sed -i --follow-symlinks "s|^wallpaper = .*|wallpaper = ${img/#$HOME/\~}|" "$CONF"
+if grep -q '^wallpaper' "$STATE" 2>/dev/null; then
+    sed -i "s|^wallpaper = .*|wallpaper = ${img/#$HOME/\~}|" "$STATE"
+else
+    mkdir -p "$(dirname "$STATE")"
+    printf '[State]\nfolder = ~/Pictures/Wallpapers\nmonitors = All\nwallpaper = %s\n' "${img/#$HOME/\~}" > "$STATE"
+fi
 ~/.config/waybar/theme.sh
