@@ -38,7 +38,7 @@ Hyprland config lives in `dots/.config/hypr/`:
   rules, dropterm, escclose, programs
 - `scripts/battery-mode.sh`: battery saver (no blur/shadows/animations, VRR on,
   brightness capped at 40% and restored on plug-in, low battery warnings at 20%/10%)
-- `scripts/popup-bar.sh`: auto-hiding top bar (shown on empty workspaces or
+- `scripts/popup-bar.py`: auto-hiding top bar (shown on empty workspaces or
   when the cursor touches the top edge)
 - `scripts/keybinds.sh`: `SUPER + /` searchable cheat sheet of every bind
 - `scripts/wallpaper.sh`: sets a wallpaper with an awww transition and re-themes
