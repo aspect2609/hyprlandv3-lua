@@ -53,19 +53,11 @@ write "$COLORS_CSS" << EOF
 }
 EOF
 
-# --- rofi: override the colour variables of themes/tokyo-night.rasi ---
+# --- rofi: override the colour variables of rofi/themes/bar.rasi ---
+# Pills use the same background as the waybar modules above.
 write "$WAL/colors-rofi-theme.rasi" << EOF
 * {
-    bg0:        ${background};
-    bg1:        ${color0};
-    bg2:        ${color8};
-    border-col: ${color8};
-    accent:     ${color4};
-    accent2:    ${color5};
-    fg0:        ${foreground};
-    fg1:        ${color7};
-    fg2:        ${color8};
-    glass:      ${background}e0;
+    pill:       $(hex_rgba "$color1" 0.85);
 }
 EOF
 

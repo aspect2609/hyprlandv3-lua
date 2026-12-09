@@ -1,0 +1,129 @@
+/**
+ * Bar: rofi drawn like the waybar pills (waybar/style.css). Floating rounded
+ * pills on a transparent window, bold JetBrains Mono, and the selected row
+ * highlighted like the active workspace button.
+ * Colours fall back to waybar's own; waybar/theme.sh overrides them from the
+ * wallpaper (the import in ../config.rasi and themes/spotlight.rasi).
+ */
+
+* {
+    pill:        rgba(36, 40, 59, 0.85);     /* waybar module background */
+    divider:     rgba(255, 255, 255, 0.12);
+    hover:       rgba(255, 255, 255, 0.12);
+    active-bg:   rgba(255, 255, 255, 0.9);   /* #workspaces button.active */
+    active-fg:   #191c18;
+    fg0:         #ffffff;
+    fg1:         rgba(255, 255, 255, 0.75);
+    fg2:         rgba(255, 255, 255, 0.4);
+    urgent:      rgba(247, 118, 142, 0.7);
+
+    background-color:   transparent;
+    text-color:         @fg0;
+    font:               "JetBrainsMono Nerd Font Bold 11";
+}
+
+window {
+    width:              560px;
+    background-color:   transparent;
+    border:             0px;
+}
+
+mainbox {
+    children:           [ inputbar, message, listview ];
+    spacing:            6px;
+}
+
+/* [  | search ...            prompt ]   like [ arch | 1 2 3 ] */
+inputbar {
+    background-color:   @pill;
+    border-radius:      12px;
+    padding:            0px 14px 0px 0px;
+    spacing:            12px;
+    children:           [ textbox-icon, entry, prompt ];
+}
+
+textbox-icon {
+    expand:             false;
+    padding:            9px 12px 9px 14px;
+    border:             0px 1px 0px 0px;
+    border-color:       @divider;
+    font:               "JetBrainsMono Nerd Font 15";
+    str:                "";
+    vertical-align:     0.5;
+}
+
+entry {
+    font:               "JetBrainsMono Nerd Font Bold 13";
+    placeholder:        "Search";
+    placeholder-color:  @fg2;
+    vertical-align:     0.5;
+    cursor:             text;
+}
+
+prompt {
+    vertical-align:     0.5;
+    text-color:         @fg2;
+}
+
+message {
+    background-color:   @pill;
+    border-radius:      12px;
+    padding:            8px 14px;
+}
+
+textbox {
+    text-color:         @fg1;
+}
+
+listview {
+    background-color:   @pill;
+    border-radius:      12px;
+    padding:            5px;
+    spacing:            2px;
+    lines:              8;
+    fixed-height:       false;
+    dynamic:            true;
+    scrollbar:          false;
+    cycle:              true;
+}
+
+element {
+    padding:            7px 10px;
+    spacing:            10px;
+    border-radius:      8px;
+    text-color:         @fg1;
+    cursor:             pointer;
+}
+
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active {
+    background-color:   transparent;
+    text-color:         @fg1;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:   @urgent;
+    text-color:         @fg0;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color:   @active-bg;
+    text-color:         @active-fg;
+}
+
+element-icon {
+    size:               22px;
+    vertical-align:     0.5;
+    cursor:             inherit;
+}
+
+element-text {
+    vertical-align:     0.5;
+    text-color:         inherit;
+    cursor:             inherit;
+}

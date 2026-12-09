@@ -4,6 +4,6 @@ configuration {
     icon-theme:     "Tela-circle-black-dark";
 }
 
-@theme "~/.config/rofi/themes/tokyo-night.rasi"
+@theme "~/.config/rofi/themes/bar.rasi"
 // Wallpaper colours from waybar/theme.sh (ignored if missing)
 @import "~/.cache/wal/colors-rofi-theme.rasi"
