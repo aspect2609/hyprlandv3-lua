@@ -1,0 +1,70 @@
+# Packages the dotfiles use. install.sh feeds this to yay (repo + AUR).
+# One package per line; text after # is ignored.
+
+# Hyprland and its tools
+hyprland
+hypridle
+hyprlock
+hyprsunset
+hyprpicker
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Bar, launcher, notifications, OSD, power menu
+waybar
+rofi
+swaync
+swayosd-git          # AUR
+wlogout
+python-gobject       # waybar/music-popup.py
+gtk-layer-shell
+
+# Wallpaper and pywal theming
+awww
+waypaper             # AUR
+python-pywal
+python-haishoku      # AUR, pywal backend used by waybar/theme.sh
+python-pywalfox      # AUR, then add the Pywalfox add-on in Firefox
+imagemagick
+jq
+
+# Look
+adw-gtk-theme
+tela-circle-icon-theme-black   # AUR
+bibata-cursor-theme-bin        # AUR
+nwg-look
+qt5ct
+qt6ct
+ttf-jetbrains-mono-nerd
+ttf-firacode-nerd
+noto-fonts
+noto-fonts-emoji
+otf-font-awesome
+
+# Terminal and CLI
+kitty
+starship
+fastfetch
+btop
+cava
+
+# Utilities used by binds and scripts
+wl-clipboard
+cliphist
+grim
+slurp
+playerctl
+brightnessctl
+libnotify
+udiskie
+network-manager-applet
+blueman
+bluez-utils
+pavucontrol
+thunar
+firefox
+stow
+
+# System (system/install.sh)
+tlp
