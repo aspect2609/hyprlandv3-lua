@@ -61,3 +61,16 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.3,
 })
+
+-- Smart borders: no border when a tiled window is alone on its workspace
+hl.window_rule({
+    name = "no-border-when-only",
+    match = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+})
+
+hl.window_rule({
+    name = "no-border-when-fullscreen",
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+})
