@@ -1,0 +1,3 @@
+# Colours come from themes/wal, written by waybar/theme.sh.
+[color]
+theme = 'wal'

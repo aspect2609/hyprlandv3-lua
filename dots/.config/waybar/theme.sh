@@ -8,8 +8,11 @@
 #   ~/.config/wlogout/colors.css          wlogout (imported by style.css)
 #   ~/.cache/wal/colors-gtk.css           GTK 3/4 apps (imported by gtk.css)
 #   ~/.cache/wal/colors-swaync.css        swaync (imported by style.css)
+#   ~/.config/btop/themes/wal.theme       btop (color_theme in btop.conf)
+#   ~/.config/cava/themes/wal             cava (theme in cava/config)
 # and recolours Firefox through pywalfox.
-# kitty includes wal's own colors-kitty.conf; window borders come from
+# kitty includes wal's own colors-kitty.conf, and fastfetch uses the
+# terminal's named colours, so both follow it too; window borders come from
 # hypr/modules/theme.lua. If pywal fails, a Tokyo Night palette is used so
 # every file above still exists.
 
@@ -154,6 +157,65 @@ write "$WAL/colors-swaync.css" << EOF
 @define-color wal-bg ${background};
 EOF
 swaync-client -rs >/dev/null 2>&1
+
+# --- btop (main_bg left empty so kitty's transparency shows through) ---
+mkdir -p ~/.config/btop/themes
+write ~/.config/btop/themes/wal.theme << EOF
+theme[main_bg]=""
+theme[main_fg]="${foreground}"
+theme[title]="${foreground}"
+theme[hi_fg]="${color4}"
+theme[selected_bg]="${color8}"
+theme[selected_fg]="${foreground}"
+theme[inactive_fg]="${color8}"
+theme[graph_text]="${color7}"
+theme[meter_bg]="${color8}"
+theme[proc_misc]="${color4}"
+theme[cpu_box]="${color8}"
+theme[mem_box]="${color8}"
+theme[net_box]="${color8}"
+theme[proc_box]="${color8}"
+theme[div_line]="${color8}"
+theme[temp_start]="${color4}"
+theme[temp_mid]="${color5}"
+theme[temp_end]="${color1}"
+theme[cpu_start]="${color4}"
+theme[cpu_mid]="${color5}"
+theme[cpu_end]="${color1}"
+theme[free_start]="${color4}"
+theme[free_mid]="${color4}"
+theme[free_end]="${color5}"
+theme[cached_start]="${color5}"
+theme[cached_mid]="${color5}"
+theme[cached_end]="${color4}"
+theme[available_start]="${color4}"
+theme[available_mid]="${color5}"
+theme[available_end]="${color5}"
+theme[used_start]="${color5}"
+theme[used_mid]="${color1}"
+theme[used_end]="${color1}"
+theme[download_start]="${color4}"
+theme[download_mid]="${color5}"
+theme[download_end]="${color1}"
+theme[upload_start]="${color4}"
+theme[upload_mid]="${color5}"
+theme[upload_end]="${color1}"
+theme[process_start]="${color4}"
+theme[process_mid]="${color5}"
+theme[process_end]="${color1}"
+EOF
+pkill -USR2 -x btop  # reload config (and theme)
+
+# --- cava (no background, so kitty's transparency shows through) ---
+mkdir -p ~/.config/cava/themes
+write ~/.config/cava/themes/wal << EOF
+[color]
+gradient = 1
+gradient_color_1 = '${color4}'
+gradient_color_2 = '${color5}'
+gradient_color_3 = '${color1}'
+EOF
+pkill -USR2 -x cava  # reload colours only
 
 # --- Firefox (needs the Pywalfox add-on) ---
 command -v pywalfox >/dev/null && { pywalfox update >/dev/null 2>&1 & }

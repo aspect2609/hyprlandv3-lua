@@ -3,9 +3,9 @@
   "logo": {
     "source": "arch",
     "color": {
-      "1": "#7aa2f7",
-      "2": "#bb9af7",
-      "3": "#24283b"
+      "1": "blue",
+      "2": "magenta",
+      "3": "black"
     }
   },
   "modules": [
@@ -24,10 +24,10 @@
     "disk"
   ],
   "flags": {
-    "colorTitle": "#7aa2f7",
-    "colorKeys": "#7aa2f7",
-    "colorSeparator": "#c0caf5",
-    "colorOutput": "#c0caf5",
+    "colorTitle": "blue",
+    "colorKeys": "blue",
+    "colorSeparator": "white",
+    "colorOutput": "default",
     "keyWidth": 12
   }
 }
