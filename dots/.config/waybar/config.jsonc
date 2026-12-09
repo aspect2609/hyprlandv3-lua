@@ -2,6 +2,9 @@
     "layer": "top",
     "position": "top",
     "height": 34,
+    "exclusive": false,
+    "start_hidden": true,
+    "on-sigusr1": "toggle",
     "spacing": 4,
     "modules-left": [
         "custom/launcher",
